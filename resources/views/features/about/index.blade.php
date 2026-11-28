@@ -9,8 +9,8 @@
         'eyebrow' => 'Our Story',
         'title' => 'Built on trusted partnerships',
         'description' => 'For more than 20 years, B.Fern Apparel has connected leading brands with buyers in the apparel market — a reputation earned through experience, authorized relationships, and an international operating network.',
-        'image' => 'images/wearhouse/wh-1.jpeg',
-        'imageAlt' => 'Exterior of the B.Fern Apparel warehouse facility with loading docks',
+        'image' => 'images/site/team-meeting.jpg',
+        'imageAlt' => 'B.Fern Apparel team working around a table in the office',
     ])
 
     {{-- Story --}}
@@ -48,8 +48,8 @@
             <div class="lg:col-span-5" data-reveal="right">
                 <figure class="overflow-hidden rounded-3xl">
                     <img
-                        src="{{ asset('images/wearhouse/wh-4.jpeg') }}"
-                        alt="B.Fern Apparel warehouse team standing among stocked pallet racks"
+                        src="{{ asset('images/site/showroom-interior.jpg') }}"
+                        alt="Bright white B.Fern Apparel showroom with garments on display rails"
                         class="aspect-4/5 w-full object-cover"
                         loading="lazy"
                     >

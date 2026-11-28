@@ -39,13 +39,13 @@
             <div class="lg:col-span-5">
                 <figure class="relative overflow-hidden rounded-3xl border border-paper-100/15 shadow-2xl shadow-ink-950/40" data-reveal="right">
                     <img
-                        src="{{ asset('images/wearhouse/wh-6.jpeg') }}"
-                        alt="Interior of the B.Fern Apparel warehouse with pallet racks of apparel inventory"
+                        src="{{ asset('images/site/showroom-interior.jpg') }}"
+                        alt="Bright white B.Fern Apparel showroom with garments hanging on display rails"
                         class="aspect-4/3 w-full object-cover"
                         fetchpriority="high"
                     >
                     <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink-950/85 via-ink-950/30 to-transparent px-6 pb-5 pt-16 text-xs font-semibold uppercase tracking-[0.18em] text-paper-200">
-                        Edison, New Jersey &middot; Warehouse Operations
+                        New York Showroom &middot; 525 Seventh Avenue
                     </figcaption>
                 </figure>
 
@@ -80,16 +80,16 @@
                 <div class="grid grid-cols-2 gap-4">
                     <figure class="col-span-2 overflow-hidden rounded-3xl">
                         <img
-                            src="{{ asset('images/wearhouse/wh-6.jpeg') }}"
-                            alt="Organized warehouse aisles filled with pallet racks of apparel inventory"
+                            src="{{ asset('images/site/team-meeting.jpg') }}"
+                            alt="B.Fern Apparel team working together around a table in the office"
                             class="aspect-16/10 w-full object-cover"
                             loading="lazy"
                         >
                     </figure>
                     <figure class="overflow-hidden rounded-2xl">
                         <img
-                            src="{{ asset('images/wearhouse/wh-2.jpeg') }}"
-                            alt="Trucks and shipping containers parked at the warehouse loading docks"
+                            src="{{ asset('images/site/boutique-racks.jpg') }}"
+                            alt="Curated apparel on display rails in the B.Fern Apparel showroom"
                             class="aspect-square w-full object-cover"
                             loading="lazy"
                         >
@@ -285,9 +285,9 @@
 
             @php
                 $locationImages = [
-                    ['image' => 'images/wearhouse/wh-1.jpeg', 'alt' => 'Exterior of the B.Fern Apparel facility with loading docks'],
-                    ['image' => 'images/wearhouse/wh-3.jpeg', 'alt' => 'Trailers lined up at the B.Fern Apparel loading docks'],
-                    ['image' => 'images/wearhouse/wh-2.jpeg', 'alt' => 'Organized warehouse docks holding apparel inventory'],
+                    ['image' => 'images/site/showroom-interior.jpg', 'alt' => 'Bright white apparel showroom interior with garment rails'],
+                    ['image' => 'images/site/new-york-skyline.jpg', 'alt' => 'Midtown Manhattan skyline near the B.Fern Apparel office'],
+                    ['image' => 'images/site/warehouse-aisle.jpg', 'alt' => 'Organized warehouse aisles holding apparel inventory'],
                 ];
             @endphp
 
@@ -336,9 +336,9 @@
 
             @php
                 $gallery = [
-                    ['image' => 'images/wearhouse/wh-4.jpeg', 'title' => 'Our team', 'caption' => 'Coordinating programs across markets'],
+                    ['image' => 'images/site/team-meeting.jpg', 'title' => 'Our team', 'caption' => 'Working together in the office'],
+                    ['image' => 'images/site/showroom-interior.jpg', 'title' => 'New York showroom', 'caption' => '525 Seventh Avenue, Manhattan'],
                     ['image' => 'images/wearhouse/wh-5.jpeg', 'title' => 'Receiving & loading', 'caption' => 'Merchandise moving through the dock'],
-                    ['image' => 'images/wearhouse/wh-6.jpeg', 'title' => 'Warehouse operations', 'caption' => 'Organized handling and fulfillment'],
                     ['image' => 'images/wearhouse/wh-1.jpeg', 'title' => 'Edison facility', 'caption' => 'Exterior of our New Jersey warehouse'],
                 ];
             @endphp

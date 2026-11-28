@@ -9,8 +9,8 @@
         'eyebrow' => 'Our People',
         'title' => 'Meet the team',
         'description' => 'Behind every shipment is a team that knows the apparel market — coordinating sourcing, quality control, and logistics across our international network.',
-        'image' => 'images/wearhouse/wh-4.jpeg',
-        'imageAlt' => 'B.Fern Apparel warehouse team standing among stocked pallet racks',
+        'image' => 'images/site/team-meeting.jpg',
+        'imageAlt' => 'B.Fern Apparel team working together around a table in the office',
     ])
 
     <section class="bg-paper-50 py-20 lg:py-28">
