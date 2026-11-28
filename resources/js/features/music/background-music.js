@@ -262,12 +262,18 @@ export function initBackgroundMusic() {
     };
 
     setVisible(true);
-    setMuted(true);
+    setMuted(false);
 
     const removeInteractionListeners = () => {
         interactionEvents.forEach((event) => {
             window.removeEventListener(event, onFirstInteraction, true);
         });
+    };
+
+    const resumeIfSuspended = () => {
+        if (context && context.state === 'suspended') {
+            context.resume().catch(() => {});
+        }
     };
 
     function onFirstInteraction(event) {
@@ -280,6 +286,8 @@ export function initBackgroundMusic() {
 
             return;
         }
+
+        resumeIfSuspended();
 
         startPlayback().then((started) => {
             if (started) {
@@ -324,10 +332,13 @@ export function initBackgroundMusic() {
                 context ??= new AudioContextClass();
 
                 if (context.state === 'suspended') {
-                    await Promise.race([
-                        context.resume().catch(() => {}),
-                        new Promise((resolve) => window.setTimeout(resolve, 300)),
-                    ]);
+                    context.resume().catch(() => {});
+
+                    const deadline = window.performance.now() + 1500;
+
+                    while (context.state !== 'running' && window.performance.now() < deadline) {
+                        await new Promise((resolve) => window.setTimeout(resolve, 50));
+                    }
                 }
 
                 if (context.state !== 'running') {
@@ -363,6 +374,7 @@ export function initBackgroundMusic() {
         }
 
         stopped = false;
+        resumeIfSuspended();
         startPlayback();
     });
 
