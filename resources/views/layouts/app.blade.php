@@ -12,6 +12,10 @@
 
     @include('partials.nav')
 
+    @if (request()->routeIs('home'))
+        @include('partials.background-music')
+    @endif
+
     <main id="main" class="flex-1">
         @yield('content')
     </main>

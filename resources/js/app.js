@@ -2,6 +2,7 @@ import { initContactValidation } from './features/contact/validation';
 import { initTeamSwipers } from './features/teams/swiper';
 import { initPasswordToggles } from './features/admin/password-toggle';
 import { initTeamModals } from './features/admin/team-modals';
+import { initBackgroundMusic } from './features/music/background-music';
 
 function initMobileNav() {
     const toggle = document.getElementById('mobile-nav-toggle');
@@ -108,4 +109,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initPasswordToggles();
     initTeamModals();
     initContactValidation();
+    initBackgroundMusic();
 });
