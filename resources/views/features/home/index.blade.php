@@ -276,6 +276,56 @@
         </div>
     </section>
 
+    {{-- Products --}}
+    <section id="products" class="scroll-mt-24 bg-white py-20 lg:py-28">
+        <div class="container-page">
+            <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+                <div class="max-w-2xl">
+                    <p class="eyebrow text-navy-600">Products</p>
+                    <h2 class="display mt-5 text-3xl leading-tight text-ink-950 sm:text-4xl">
+                        Apparel categories we know inside out
+                    </h2>
+                </div>
+                <a href="{{ route('products.index') }}" class="link-arrow shrink-0">
+                    View all products
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach (config('products.categories') as $slug => $product)
+                    <article class="group flex flex-col overflow-hidden rounded-2xl border border-paper-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-navy-600/60 hover:shadow-lg hover:shadow-ink-950/5" data-reveal="up">
+                        <a href="{{ route('products.show', $slug) }}" class="flex flex-1 flex-col">
+                            <div class="aspect-4/5 overflow-hidden bg-paper-100">
+                                <img
+                                    src="{{ asset($product['gallery'][0]['file']) }}"
+                                    alt="{{ $product['gallery'][0]['alt'] }}"
+                                    class="size-full object-cover transition duration-500 group-hover:scale-105"
+                                    loading="lazy"
+                                >
+                            </div>
+
+                            <div class="flex flex-1 flex-col p-6">
+                                <p class="eyebrow text-navy-600">{{ $product['name'] }} Collection</p>
+                                <h3 class="mt-3 font-display text-xl font-semibold text-ink-950">{{ $product['name'] }}</h3>
+                                <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-800/85">{{ $product['tagline'] }}</p>
+
+                                <span class="link-arrow mt-auto pt-5 text-sm">
+                                    Explore {{ $product['name'] }}
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     {{-- Global network --}}
     <section class="relative overflow-hidden bg-ink-950 py-20 text-paper-100 weave-pattern lg:py-28">
         <div class="pointer-events-none absolute -left-32 top-1/3 size-96 rounded-full bg-navy-600/20 blur-3xl" aria-hidden="true"></div>

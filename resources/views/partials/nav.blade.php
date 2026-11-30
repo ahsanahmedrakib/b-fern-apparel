@@ -23,7 +23,7 @@
                 @php($active = request()->routeIs($link['active'] ?? $link['route']))
 
                 @if (! empty($link['children']))
-                    <div class="group relative">
+                    <div class="group relative flex">
                         <a
                             href="{{ route($link['route']) }}"
                             @class([
@@ -35,7 +35,7 @@
                             aria-haspopup="true"
                         >
                             {{ $link['label'] }}
-                            <svg class="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <svg class="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
                             </svg>
                         </a>
@@ -67,7 +67,7 @@
                     <a
                         href="{{ route($link['route']) }}"
                         @class([
-                            'nav-link',
+                            'nav-link inline-flex items-center',
                             'text-navy-700' => $active,
                             'text-ink-700 hover:text-navy-700' => ! $active,
                         ])
