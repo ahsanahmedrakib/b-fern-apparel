@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 require base_path('routes/features/home.php');
 require base_path('routes/features/about.php');
 require base_path('routes/features/services.php');
+require base_path('routes/features/products.php');
 require base_path('routes/features/locations.php');
 require base_path('routes/features/teams.php');
 require base_path('routes/features/contact.php');

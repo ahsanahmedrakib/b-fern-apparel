@@ -60,14 +60,29 @@
             </div>
         </div>
 
-        {{-- Category strip --}}
+        {{-- Product strip --}}
         <div class="relative border-t border-paper-100/10">
-            <div class="container-page flex flex-wrap items-center gap-x-8 gap-y-3 py-5">
-                @foreach (config('bfern.product_categories') as $category)
-                    <span class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-paper-300/70" data-reveal="up">
-                        <span class="size-1 rounded-full bg-navy-300" aria-hidden="true"></span>
-                        {{ $category }}
-                    </span>
+            <div class="container-page grid grid-cols-2 gap-3 py-5 sm:grid-cols-4">
+                @foreach (config('products.categories') as $slug => $product)
+                    <a href="{{ route('products.show', $slug) }}" class="group flex items-center gap-3 rounded-xl border border-paper-100/10 bg-paper-100/5 p-2 pr-4 transition duration-300 hover:border-navy-300/40 hover:bg-paper-100/10" data-reveal="up">
+                        <span class="size-12 shrink-0 overflow-hidden rounded-lg bg-ink-900">
+                            <img
+                                src="{{ asset($product['gallery'][0]['file']) }}"
+                                alt=""
+                                class="size-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                                loading="lazy"
+                            >
+                        </span>
+                        <span class="min-w-0">
+                            <span class="block truncate text-sm font-semibold text-paper-50">{{ $product['name'] }}</span>
+                            <span class="mt-0.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-navy-300">
+                                View range
+                                <svg class="size-3 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
                 @endforeach
             </div>
         </div>
@@ -194,7 +209,7 @@
                 </a>
             </div>
 
-            <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @php
                     $services = [
                         [
@@ -210,13 +225,6 @@
                             'icon' => 'boxes',
                             'image' => 'images/wearhouse/wh-4.jpeg',
                             'alt' => 'Warehouse team standing among boxes of apparel ready for liquidation',
-                        ],
-                        [
-                            'title' => 'Full Category Coverage',
-                            'body' => 'Men\'s, women\'s, and children\'s apparel across a diverse range of market segments and customer needs.',
-                            'icon' => 'shirt',
-                            'image' => 'images/wearhouse/wh-6.jpeg',
-                            'alt' => 'Assorted apparel inventory stored across organized warehouse racks',
                         ],
                         [
                             'title' => 'Knit & Woven Expertise',
@@ -249,11 +257,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z" />
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5 12 12l8.5-4.5M12 12v9" />
                                     </svg>
-                                @elseif ($service['icon'] === 'shirt')
-                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3.5 12 6l3-2.5 4 2.5v4l-2 .8V20H7V10.8L5 10V6l4-2.5Z" />
-                                    </svg>
-                                @else
+                                @elseif ($service['icon'] === 'thread')
                                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                         <circle cx="12" cy="12" r="8.2" />
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.8c2.6 2.2 4 5 4 8.2s-1.4 6-4 8.2c-2.6-2.2-4-5-4-8.2s1.4-6 4-8.2Zm-8.2 8.2h16.4" />

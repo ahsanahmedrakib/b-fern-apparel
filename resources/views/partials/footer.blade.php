@@ -3,6 +3,7 @@
     $links = [
         ['label' => 'About Us', 'route' => 'about'],
         ['label' => 'What We Do', 'route' => 'services'],
+        ['label' => 'Products', 'route' => 'products.index'],
         ['label' => 'Global Presence', 'route' => 'locations'],
         ['label' => 'Our Team', 'route' => 'team'],
         ['label' => 'Contact', 'route' => 'contact.index'],

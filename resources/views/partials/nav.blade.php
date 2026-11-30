@@ -1,7 +1,13 @@
 @php
+    $productLinks = collect(config('products.categories'))
+        ->map(fn ($category, $slug) => ['label' => $category['name'], 'slug' => $slug])
+        ->values()
+        ->all();
+
     $links = [
         ['label' => 'About', 'route' => 'about'],
         ['label' => 'What We Do', 'route' => 'services'],
+        ['label' => 'Product', 'route' => 'products.index', 'active' => 'products.*', 'children' => $productLinks],
         ['label' => 'Global Presence', 'route' => 'locations'],
         ['label' => 'Our Team', 'route' => 'team'],
         ['label' => 'Contact', 'route' => 'contact.index'],
@@ -14,17 +20,62 @@
 
         <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
             @foreach ($links as $link)
-                <a
-                    href="{{ route($link['route']) }}"
-                    @class([
-                        'nav-link',
-                        'text-navy-700' => request()->routeIs($link['route']),
-                        'text-ink-700 hover:text-navy-700' => ! request()->routeIs($link['route']),
-                    ])
-                    @if (request()->routeIs($link['route'])) aria-current="page" @endif
-                >
-                    {{ $link['label'] }}
-                </a>
+                @php($active = request()->routeIs($link['active'] ?? $link['route']))
+
+                @if (! empty($link['children']))
+                    <div class="group relative">
+                        <a
+                            href="{{ route($link['route']) }}"
+                            @class([
+                                'nav-link inline-flex items-center gap-1.5',
+                                'text-navy-700' => $active,
+                                'text-ink-700 hover:text-navy-700' => ! $active,
+                            ])
+                            @if ($active) aria-current="page" @endif
+                            aria-haspopup="true"
+                        >
+                            {{ $link['label'] }}
+                            <svg class="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                            </svg>
+                        </a>
+
+                        <div class="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-4 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                            <div class="overflow-hidden rounded-2xl border border-paper-200 bg-paper-50 p-2 shadow-xl shadow-ink-950/10">
+                                @foreach ($link['children'] as $child)
+                                    @php($childActive = $link['active'] === 'products.*' && request()->route('category') === $child['slug'])
+                                    <a
+                                        href="{{ route('products.show', $child['slug']) }}"
+                                        @class([
+                                            'block rounded-xl px-4 py-2.5 text-sm font-medium transition',
+                                            'bg-paper-100 text-navy-700' => $childActive,
+                                            'text-ink-700 hover:bg-paper-100 hover:text-navy-700' => ! $childActive,
+                                        ])
+                                        @if ($childActive) aria-current="page" @endif
+                                    >
+                                        {{ $child['label'] }}
+                                    </a>
+                                @endforeach
+
+                                <a href="{{ route('products.index') }}" class="mt-1 block rounded-xl border-t border-paper-200 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-navy-700 transition hover:bg-paper-100">
+                                    All Products
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <a
+                        href="{{ route($link['route']) }}"
+                        @class([
+                            'nav-link',
+                            'text-navy-700' => $active,
+                            'text-ink-700 hover:text-navy-700' => ! $active,
+                        ])
+                        @if ($active) aria-current="page" @endif
+                    >
+                        {{ $link['label'] }}
+                    </a>
+                @endif
             @endforeach
         </nav>
 
@@ -54,16 +105,48 @@
     <div id="mobile-nav-panel" class="hidden border-t border-paper-200 bg-paper-50 lg:hidden">
         <nav class="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
             @foreach ($links as $link)
-                <a
-                    href="{{ route($link['route']) }}"
-                    @class([
-                        'rounded-xl px-4 py-3 text-base font-medium transition',
-                        'bg-paper-100 text-navy-700' => request()->routeIs($link['route']),
-                        'text-ink-800 hover:bg-paper-100' => ! request()->routeIs($link['route']),
-                    ])
-                >
-                    {{ $link['label'] }}
-                </a>
+                @php($active = request()->routeIs($link['active'] ?? $link['route']))
+
+                @if (! empty($link['children']))
+                    <a
+                        href="{{ route($link['route']) }}"
+                        @class([
+                            'rounded-xl px-4 py-3 text-base font-medium transition',
+                            'bg-paper-100 text-navy-700' => $active,
+                            'text-ink-800 hover:bg-paper-100' => ! $active,
+                        ])
+                    >
+                        {{ $link['label'] }}
+                    </a>
+
+                    <div class="ml-4 flex flex-col gap-1 border-l-2 border-paper-200 pl-3">
+                        @foreach ($link['children'] as $child)
+                            @php($childActive = $link['active'] === 'products.*' && request()->route('category') === $child['slug'])
+                            <a
+                                href="{{ route('products.show', $child['slug']) }}"
+                                @class([
+                                    'rounded-lg px-3 py-2 text-sm font-medium transition',
+                                    'bg-paper-100 text-navy-700' => $childActive,
+                                    'text-ink-700 hover:bg-paper-100' => ! $childActive,
+                                ])
+                                @if ($childActive) aria-current="page" @endif
+                            >
+                                {{ $child['label'] }}
+                            </a>
+                        @endforeach
+                    </div>
+                @else
+                    <a
+                        href="{{ route($link['route']) }}"
+                        @class([
+                            'rounded-xl px-4 py-3 text-base font-medium transition',
+                            'bg-paper-100 text-navy-700' => $active,
+                            'text-ink-800 hover:bg-paper-100' => ! $active,
+                        ])
+                    >
+                        {{ $link['label'] }}
+                    </a>
+                @endif
             @endforeach
 
             <a href="{{ route('contact.index') }}" class="btn btn-primary mt-3">
