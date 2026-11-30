@@ -1,6 +1,6 @@
 <div
     id="background-music"
-    data-duration="60"
+    data-duration="312"
     data-src="{{ asset('fly-me.mp3') }}"
     class="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden justify-end p-4 sm:p-6"
 >
