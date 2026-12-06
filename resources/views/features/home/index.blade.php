@@ -230,7 +230,7 @@
                             'title' => 'Knit & Woven Expertise',
                             'body' => 'Broad product experience in knit and woven garments, giving us the range to serve varied programs.',
                             'icon' => 'thread',
-                            'image' => 'images/wearhouse/wh-2.jpeg',
+                            'image' => 'images/products/knit/03.jpg',
                             'alt' => 'Containers and trailers lined up at the warehouse loading docks',
                         ],
                     ];
