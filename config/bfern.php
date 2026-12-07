@@ -47,6 +47,19 @@ return [
         ],
     ],
 
+    'md_message' => [
+        'eyebrow' => 'Message from our Managing Director',
+        'name' => 'Juwel',
+        'title' => 'Managing Director, Bangladesh Office',
+        'photo' => 'images/teams/juwel-md.png',
+        'heading' => 'Building quality from the source',
+        'body' => [
+            'Welcome to our Bangladesh office, where much of the work behind every B.Fern Apparel order comes together. Our team here coordinates sourcing, production follow-up, and quality control with the factories and partners who bring each shipment to life.',
+            'Every inspection, every conversation, and every detail we check is part of a simple promise: what we ship should be exactly what our buyers expect. I am proud of the care our people bring to that promise each day.',
+            'To our partners and customers, thank you for trusting us. We will keep investing in our people, in better processes, and in the relationships that make this work possible.',
+        ],
+    ],
+
     'years_of_experience' => '20+',
 
     'brands_count' => '50',
