@@ -2,31 +2,39 @@
 
 namespace App\Features\Products\Http\Controllers;
 
+use App\Features\Products\Models\Product;
 use App\Features\Shared\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Database\Eloquent\Collection;
 
 class ProductController extends Controller
 {
     public function index(): View
     {
         return view('features.products.index', [
-            'categories' => config('products.categories'),
+            'products' => $this->activeProducts(),
         ]);
     }
 
-    public function show(string $category): View
+    public function show(Product $product): View
     {
-        $categories = config('products.categories');
+        abort_unless($product->is_active, 404);
 
-        if (! array_key_exists($category, $categories)) {
-            throw new NotFoundHttpException;
-        }
+        $product->load('images');
+        $products = $this->activeProducts();
 
         return view('features.products.show', [
-            'categories' => $categories,
-            'product' => $categories[$category],
-            'currentSlug' => $category,
+            'products' => $products,
+            'product' => $product,
+            'relatedProducts' => $products->reject(fn (Product $related): bool => $related->is($product)),
         ]);
+    }
+
+    /**
+     * @return Collection<int, Product>
+     */
+    private function activeProducts(): Collection
+    {
+        return Product::query()->active()->ordered()->with('images')->get();
     }
 }

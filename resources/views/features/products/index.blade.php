@@ -27,29 +27,29 @@
             </div>
 
             <div class="mt-14 grid gap-6 sm:grid-cols-2">
-                @foreach ($categories as $slug => $category)
+                @foreach ($products as $product)
                     <article class="group overflow-hidden rounded-3xl border border-paper-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-navy-300/60 hover:shadow-xl hover:shadow-ink-950/5" data-reveal="up">
-                        <a href="{{ route('products.show', $slug) }}" class="block">
+                        <a href="{{ route('products.show', $product->slug) }}" class="block">
                             <div class="aspect-16/10 overflow-hidden bg-paper-100">
                                 <img
-                                    src="{{ asset($category['gallery'][0]['file']) }}"
-                                    alt="{{ $category['gallery'][0]['alt'] }}"
+                                    src="{{ $product->heroImageUrl() }}"
+                                    alt="{{ $product->heroImageAlt() }}"
                                     class="size-full object-cover transition duration-500 group-hover:scale-105"
                                     loading="lazy"
                                 >
                             </div>
 
                             <div class="p-7">
-                                <p class="eyebrow text-navy-600">{{ $category['name'] }} Collection</p>
+                                <p class="eyebrow text-navy-600">{{ $product->name }} Collection</p>
                                 <h3 class="display mt-3 text-2xl font-semibold text-ink-950">
-                                    {{ $category['name'] }}
+                                    {{ $product->name }}
                                 </h3>
                                 <p class="mt-3 text-sm leading-relaxed text-ink-800/85">
-                                    {{ $category['tagline'] }}
+                                    {{ $product->tagline }}
                                 </p>
 
                                 <span class="link-arrow mt-5 text-sm">
-                                    Explore {{ $category['name'] }}
+                                    Explore {{ $product->name }}
                                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
                                     </svg>

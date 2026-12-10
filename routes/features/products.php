@@ -5,6 +5,4 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 
-Route::get('/products/{category}', [ProductController::class, 'show'])
-    ->whereIn('category', array_keys(config('products.categories')))
-    ->name('products.show');
+Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');

@@ -61,6 +61,19 @@ return [
             'report' => false,
         ],
 
+        /*
+         * Product gallery uploads live directly under public/ for the same
+         * reason as team photos: no `storage:link` on cPanel shared hosting.
+         */
+        'products' => [
+            'driver' => 'local',
+            'root' => public_path('images/products'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images/products',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

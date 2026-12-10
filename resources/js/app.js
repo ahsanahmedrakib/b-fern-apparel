@@ -1,6 +1,7 @@
 import { initContactValidation } from './features/contact/validation';
 import { initTeamSwipers } from './features/teams/swiper';
 import { initPasswordToggles } from './features/admin/password-toggle';
+import { initImagePreviews } from './features/admin/image-preview';
 import { initTeamModals } from './features/admin/team-modals';
 import { initBackgroundMusic } from './features/music/background-music';
 
@@ -107,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initTeamSwipers();
     initPasswordToggles();
+    initImagePreviews();
     initTeamModals();
     initContactValidation();
     initBackgroundMusic();

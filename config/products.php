@@ -7,8 +7,10 @@ return [
     | Product Categories
     |--------------------------------------------------------------------------
     |
-    | Content for the "Product" navigation section. Each category becomes a
-    | page at /products/{slug}. Gallery images live in public/images/products.
+    | Default content for the products table. On a fresh database these are
+    | seeded once (see ProductSeedService); after that, products and their
+    | gallery images are managed from the admin panel. Gallery images live in
+    | public/images/products.
     |
     */
 

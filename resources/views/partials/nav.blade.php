@@ -1,8 +1,9 @@
 @php
-    $productLinks = collect(config('products.categories'))
-        ->map(fn ($category, $slug) => ['label' => $category['name'], 'slug' => $slug])
+    $productLinks = collect($navProducts ?? [])
+        ->map(fn ($product) => ['label' => $product->name, 'slug' => $product->slug])
         ->values()
         ->all();
+    $currentProductSlug = request()->route('product')?->slug;
 
     $links = [
         ['label' => 'About', 'route' => 'about'],
@@ -43,7 +44,7 @@
                         <div class="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-4 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                             <div class="overflow-hidden rounded-2xl border border-paper-200 bg-paper-50 p-2 shadow-xl shadow-ink-950/10">
                                 @foreach ($link['children'] as $child)
-                                    @php($childActive = $link['active'] === 'products.*' && request()->route('category') === $child['slug'])
+                                    @php($childActive = $link['active'] === 'products.*' && $currentProductSlug === $child['slug'])
                                     <a
                                         href="{{ route('products.show', $child['slug']) }}"
                                         @class([
@@ -121,7 +122,7 @@
 
                     <div class="ml-4 flex flex-col gap-1 border-l-2 border-paper-200 pl-3">
                         @foreach ($link['children'] as $child)
-                            @php($childActive = $link['active'] === 'products.*' && request()->route('category') === $child['slug'])
+                            @php($childActive = $link['active'] === 'products.*' && $currentProductSlug === $child['slug'])
                             <a
                                 href="{{ route('products.show', $child['slug']) }}"
                                 @class([

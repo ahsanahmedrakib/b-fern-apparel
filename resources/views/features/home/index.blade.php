@@ -63,18 +63,18 @@
         {{-- Product strip --}}
         <div class="relative border-t border-paper-100/10">
             <div class="container-page grid grid-cols-2 gap-3 py-5 sm:grid-cols-4">
-                @foreach (config('products.categories') as $slug => $product)
-                    <a href="{{ route('products.show', $slug) }}" class="group flex items-center gap-3 rounded-xl border border-paper-100/10 bg-paper-100/5 p-2 pr-4 transition duration-300 hover:border-navy-300/40 hover:bg-paper-100/10" data-reveal="up">
+                @foreach ($products as $product)
+                    <a href="{{ route('products.show', $product->slug) }}" class="group flex items-center gap-3 rounded-xl border border-paper-100/10 bg-paper-100/5 p-2 pr-4 transition duration-300 hover:border-navy-300/40 hover:bg-paper-100/10" data-reveal="up">
                         <span class="size-12 shrink-0 overflow-hidden rounded-lg bg-ink-900">
                             <img
-                                src="{{ asset($product['gallery'][0]['file']) }}"
+                                src="{{ $product->heroImageUrl() }}"
                                 alt=""
                                 class="size-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
                                 loading="lazy"
                             >
                         </span>
                         <span class="min-w-0">
-                            <span class="block truncate text-sm font-semibold text-paper-50">{{ $product['name'] }}</span>
+                            <span class="block truncate text-sm font-semibold text-paper-50">{{ $product->name }}</span>
                             <span class="mt-0.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-navy-300">
                                 View range
                                 <svg class="size-3 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -295,25 +295,25 @@
             </div>
 
             <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach (config('products.categories') as $slug => $product)
+                @foreach ($products as $product)
                     <article class="group flex flex-col overflow-hidden rounded-2xl border border-paper-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-navy-600/60 hover:shadow-lg hover:shadow-ink-950/5" data-reveal="up">
-                        <a href="{{ route('products.show', $slug) }}" class="flex flex-1 flex-col">
+                        <a href="{{ route('products.show', $product->slug) }}" class="flex flex-1 flex-col">
                             <div class="aspect-4/5 overflow-hidden bg-paper-100">
                                 <img
-                                    src="{{ asset($product['gallery'][0]['file']) }}"
-                                    alt="{{ $product['gallery'][0]['alt'] }}"
+                                    src="{{ $product->heroImageUrl() }}"
+                                    alt="{{ $product->heroImageAlt() }}"
                                     class="size-full object-cover transition duration-500 group-hover:scale-105"
                                     loading="lazy"
                                 >
                             </div>
 
                             <div class="flex flex-1 flex-col p-6">
-                                <p class="eyebrow text-navy-600">{{ $product['name'] }} Collection</p>
-                                <h3 class="mt-3 font-display text-xl font-semibold text-ink-950">{{ $product['name'] }}</h3>
-                                <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-800/85">{{ $product['tagline'] }}</p>
+                                <p class="eyebrow text-navy-600">{{ $product->name }} Collection</p>
+                                <h3 class="mt-3 font-display text-xl font-semibold text-ink-950">{{ $product->name }}</h3>
+                                <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-800/85">{{ $product->tagline }}</p>
 
                                 <span class="link-arrow mt-auto pt-5 text-sm">
-                                    Explore {{ $product['name'] }}
+                                    Explore {{ $product->name }}
                                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
                                     </svg>

@@ -2,6 +2,7 @@
     $adminLinks = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard'],
         ['label' => 'Messages', 'route' => 'admin.messages.index', 'pattern' => 'admin.messages.*'],
+        ['label' => 'Products', 'route' => 'admin.products.index', 'pattern' => 'admin.products.*'],
         ['label' => 'Team', 'route' => 'admin.team.index', 'pattern' => 'admin.team.*'],
     ];
 @endphp
@@ -22,9 +23,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-full bg-paper-100 font-sans text-ink-900 antialiased">
-    <div class="flex min-h-screen">
+    <div class="flex min-h-screen lg:h-screen lg:overflow-hidden">
         {{-- Sidebar --}}
-        <aside class="hidden w-64 shrink-0 flex-col bg-ink-950 lg:flex">
+        <aside class="hidden w-64 shrink-0 flex-col bg-ink-950 lg:flex lg:h-screen lg:overflow-y-auto">
             <div class="border-b border-paper-100/10 p-6">
                 <x-brand variant="light" />
             </div>
@@ -60,7 +61,7 @@
         </aside>
 
         {{-- Main --}}
-        <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
             <header class="sticky top-0 z-30 border-b border-paper-200 bg-paper-50/90 backdrop-blur">
                 <div class="flex h-16 items-center justify-between gap-4 px-6 lg:px-10">
                     <div>
