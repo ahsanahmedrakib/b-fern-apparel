@@ -2,7 +2,7 @@
     $title = trim($__env->yieldContent('title'));
     $pageTitle = $title !== '' ? $title.' — '.config('bfern.name') : config('bfern.name').' — '.config('bfern.tagline');
     $description = trim($__env->yieldContent('description')) ?: config('bfern.short_description');
-    $shareImage = collect(['social-share.jpg', 'social-share.png', 'logo.png'])
+    $shareImage = collect(['logo.png', 'social-share.jpg', 'social-share.png'])
         ->first(fn ($file) => file_exists(public_path($file)));
     $versionedAsset = function (string $file): string {
         $path = public_path($file);
