@@ -4,6 +4,11 @@
     $description = trim($__env->yieldContent('description')) ?: config('bfern.short_description');
     $shareImage = collect(['social-share.jpg', 'social-share.png', 'logo.png'])
         ->first(fn ($file) => file_exists(public_path($file)));
+    $versionedAsset = function (string $file): string {
+        $path = public_path($file);
+
+        return asset($file).(file_exists($path) ? '?v='.filemtime($path) : '');
+    };
 @endphp
 
 <meta charset="utf-8">
@@ -20,22 +25,22 @@
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ url()->current() }}">
 @if ($shareImage)
-    <meta property="og:image" content="{{ asset($shareImage) }}">
+    <meta property="og:image" content="{{ $versionedAsset($shareImage) }}">
 @endif
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $pageTitle }}">
 <meta name="twitter:description" content="{{ $description }}">
 @if ($shareImage)
-    <meta name="twitter:image" content="{{ asset($shareImage) }}">
+    <meta name="twitter:image" content="{{ $versionedAsset($shareImage) }}">
 @endif
 
 @if (file_exists(public_path('favicon.svg')))
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ $versionedAsset('favicon.svg') }}">
 @endif
 @if (file_exists(public_path('favicon.ico')))
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/x-icon" href="{{ $versionedAsset('favicon.ico') }}">
 @endif
 @if (file_exists(public_path('favicon.png')))
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="icon" type="image/png" href="{{ $versionedAsset('favicon.png') }}">
 @endif
-<link rel="apple-touch-icon" href="{{ asset('logo.png') }}">
+<link rel="apple-touch-icon" href="{{ $versionedAsset('logo.png') }}">
