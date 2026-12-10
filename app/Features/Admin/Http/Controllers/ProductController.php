@@ -156,14 +156,14 @@ class ProductController extends Controller
     private function deleteImageFile(ProductImage $image): void
     {
         if ($image->isUploaded()) {
-            Storage::disk('products')->delete($image->diskPath());
+            Storage::disk('media')->delete($image->diskPath());
         }
     }
 
     private function deleteCoverFile(Product $product): void
     {
-        if ($product->cover_image && str_starts_with($product->cover_image, 'images/products/uploads/')) {
-            Storage::disk('products')->delete(Str::after($product->cover_image, 'images/products/'));
+        if ($product->cover_image && str_starts_with($product->cover_image, 'media/')) {
+            Storage::disk('media')->delete(Str::after($product->cover_image, 'media/'));
         }
     }
 
@@ -181,12 +181,12 @@ class ProductController extends Controller
         $candidate = $name;
         $suffix = 2;
 
-        while (Storage::disk('products')->exists('uploads/'.$candidate)) {
+        while (Storage::disk('media')->exists('products/uploads/'.$candidate)) {
             $candidate = $base.'-'.$suffix++.($extension !== '' ? '.'.$extension : '');
         }
 
-        $file->storeAs('uploads', $candidate, 'products');
+        $file->storeAs('products/uploads', $candidate, 'media');
 
-        return 'images/products/uploads/'.$candidate;
+        return 'media/products/uploads/'.$candidate;
     }
 }

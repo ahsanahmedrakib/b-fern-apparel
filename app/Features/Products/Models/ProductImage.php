@@ -49,11 +49,11 @@ class ProductImage extends Model
 
     public function isUploaded(): bool
     {
-        return Str::startsWith($this->file, 'images/products/uploads/');
+        return Str::startsWith($this->file, 'media/');
     }
 
     public function diskPath(): string
     {
-        return Str::after($this->file, 'images/products/');
+        return Str::after($this->file, 'media/');
     }
 }

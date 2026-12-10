@@ -62,14 +62,17 @@ return [
         ],
 
         /*
-         * Product gallery uploads live directly under public/ for the same
-         * reason as team photos: no `storage:link` on cPanel shared hosting.
+         * Product gallery and cover uploads. Written to storage/ (always
+         * writable by the app on shared/PaaS hosting where public/ may be
+         * read-only) and served by Laravel itself at /media, so no
+         * `storage:link` is needed.
          */
-        'products' => [
+        'media' => [
             'driver' => 'local',
-            'root' => public_path('images/products'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images/products',
+            'root' => storage_path('app/public/media'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/media',
             'visibility' => 'public',
+            'serve' => true,
             'throw' => false,
             'report' => false,
         ],
