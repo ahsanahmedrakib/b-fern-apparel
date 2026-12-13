@@ -4,6 +4,7 @@
         ['label' => 'Messages', 'route' => 'admin.messages.index', 'pattern' => 'admin.messages.*'],
         ['label' => 'Products', 'route' => 'admin.products.index', 'pattern' => 'admin.products.*'],
         ['label' => 'Team', 'route' => 'admin.team.index', 'pattern' => 'admin.team.*'],
+        ['label' => 'Admins', 'route' => 'admin.admins.index', 'pattern' => 'admin.admins.*'],
     ];
 @endphp
 
@@ -104,6 +105,22 @@
                 @if (session('status'))
                     <div class="mb-6 rounded-2xl border border-navy-600/25 bg-navy-600/10 px-5 py-4 text-sm text-ink-900" role="status">
                         {{ session('status') }}
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700" role="alert">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700" role="alert">
+                        <ul class="list-disc space-y-1 pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
 

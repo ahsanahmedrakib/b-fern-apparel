@@ -32,6 +32,10 @@ export function initTeamModals() {
         }
     };
 
+    document.querySelectorAll('[data-modal-open]').forEach((button) => {
+        button.addEventListener('click', () => openModal(document.getElementById(button.dataset.modalOpen)));
+    });
+
     document.querySelectorAll('[data-team-create]').forEach((button) => {
         button.addEventListener('click', () => openModal(document.getElementById('team-create-modal')));
     });

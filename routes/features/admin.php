@@ -1,5 +1,6 @@
 <?php
 
+use App\Features\Admin\Http\Controllers\AdminController;
 use App\Features\Admin\Http\Controllers\Auth\LoginController;
 use App\Features\Admin\Http\Controllers\DashboardController;
 use App\Features\Admin\Http\Controllers\MessageController;
@@ -19,6 +20,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 
         Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::get('admins', [AdminController::class, 'index'])->name('admins.index');
+        Route::post('admins', [AdminController::class, 'store'])->name('admins.store');
+        Route::put('admins/password', [AdminController::class, 'updatePassword'])->name('admins.password.update');
+        Route::delete('admins/{admin}', [AdminController::class, 'destroy'])->name('admins.destroy');
 
         Route::get('messages', [MessageController::class, 'index'])->name('messages.index');
         Route::get('messages/{contactMessage}', [MessageController::class, 'show'])->name('messages.show');
