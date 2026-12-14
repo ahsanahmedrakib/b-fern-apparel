@@ -1,0 +1,2 @@
+Live db on database/live-db-b-fern-apparel.sql
+Change properties on env with proper information after deploy on server

@@ -127,7 +127,7 @@ return [
     */
 
     'contact' => [
-        'email' => env('B_FERN_CONTACT_EMAIL', 'info@bfernapparel.com'),
+        'email' => env('B_FERN_CONTACT_EMAIL', 'bred@bfernapparel.com'),
         'phone' => env('B_FERN_CONTACT_PHONE'),
         'showroom_address' => '525 Seventh Avenue, New York, NY',
         'subjects' => [
